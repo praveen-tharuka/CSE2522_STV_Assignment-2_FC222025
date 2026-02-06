@@ -19,18 +19,12 @@ namespace SeleniumAutomation.Pages
             this.driver = driver;
         }
 
-        /// <summary>
-        /// Navigate to the Alerts page
-        /// </summary>
         public void NavigateToPage()
         {
             driver.Navigate().GoToUrl(PageUrl);
             WaitForPageLoad();
         }
 
-        /// <summary>
-        /// Check if the page is loaded
-        /// </summary>
         public bool IsPageDisplayed()
         {
             try
@@ -45,57 +39,37 @@ namespace SeleniumAutomation.Pages
             }
         }
 
-        /// <summary>
-        /// Check if alert button is displayed
-        /// </summary>
         public bool IsAlertButtonDisplayed()
         {
             return GetAlertButton().Displayed;
         }
 
-        /// <summary>
-        /// Check if confirm button is displayed
-        /// </summary>
+
         public bool IsConfirmButtonDisplayed()
         {
             return GetConfirmButton().Displayed;
         }
 
-        /// <summary>
-        /// Check if prompt button is displayed
-        /// </summary>
         public bool IsPromptButtonDisplayed()
         {
             return GetPromptButton().Displayed;
         }
 
-        /// <summary>
-        /// Click the alert button
-        /// </summary>
         public void ClickAlertButton()
         {
             GetAlertButton().Click();
         }
 
-        /// <summary>
-        /// Click the confirm button
-        /// </summary>
         public void ClickConfirmButton()
         {
             GetConfirmButton().Click();
         }
 
-        /// <summary>
-        /// Click the prompt button
-        /// </summary>
         public void ClickPromptButton()
         {
             GetPromptButton().Click();
         }
 
-        /// <summary>
-        /// Get the alert text
-        /// </summary>
         public string GetAlertText()
         {
             WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(10));
@@ -113,9 +87,6 @@ namespace SeleniumAutomation.Pages
             return alert?.Text ?? string.Empty;
         }
 
-        /// <summary>
-        /// Accept the alert
-        /// </summary>
         public void AcceptAlert()
         {
             WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(10));
@@ -133,9 +104,6 @@ namespace SeleniumAutomation.Pages
             alert?.Accept();
         }
 
-        /// <summary>
-        /// Dismiss/Cancel the alert
-        /// </summary>
         public void DismissAlert()
         {
             WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(10));
@@ -153,9 +121,6 @@ namespace SeleniumAutomation.Pages
             alert?.Dismiss();
         }
 
-        /// <summary>
-        /// Send text to the prompt alert
-        /// </summary>
         public void SendTextToPrompt(string text)
         {
             WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(10));
